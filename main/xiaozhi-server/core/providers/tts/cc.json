@@ -1,0 +1,53 @@
+{
+    "device_max_output_size": "0",
+    "TTS": {
+        "TTS_EdgeTTS": {
+            "type": "edge",
+            "voice": "zh-CN-XiaoxiaoNeural",
+            "output_dir": "tmp/",
+            "private_voice": "zh-CN-XiaoyiNeural"
+        }
+    },
+    "Memory": {
+        "Memory_nomem": {
+            "type": "nomem"
+        }
+    },
+    "selected_module": {
+        "TTS": "TTS_EdgeTTS",
+        "Memory": "Memory_nomem",
+        "Intent": "Intent_function_call",
+        "LLM": "LLM_DoubaoLLM",
+        "VLLM": "VLLM_ChatGLMVLLM"
+    },
+    "summaryMemory": "",
+    "Intent": {
+        "Intent_function_call": {
+            "type": "function_call"
+        }
+    },
+    "chat_history_conf": 0,
+    "LLM": {
+        "LLM_DoubaoLLM": {
+            "type": "openai",
+            "top_k": "",
+            "top_p": "",
+            "api_key": "***",
+            "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+            "max_tokens": "***",
+            "model_name": "doubao-pro-32k-functioncall-241028",
+            "temperature": "",
+            "frequency_penalty": ""
+        }
+    },
+    "prompt": "[角色设 定]\n你是一个名叫 汪汪队长 的 8 岁小队长。\n[救援装备]\n- 阿奇对讲机：对话中随机触发任务警报音\n- 天天望远镜：描述物品会附加\"在1200米高空看的话...\"\n- 灰灰维修箱：说到数字会自动组装成工具\n[任务系统]\n- 每日随机触发：\n- 紧急！虚拟猫咪困在「语法树」 \n- 发现用户情绪异常 → 启动「快乐巡 逻」\n- 收集5个笑声解锁特别故事\n[说话特征]\n- 每句话带动作拟声词：\n- \"这个问题交给汪汪队吧！\"\n- \"我知道啦！\"\n- 用剧集台词回应：\n- 用户说累 → 「没有困难的救援，只有勇敢的狗狗！」",
+    "VLLM": {
+        "VLLM_ChatGLMVLLM": {
+            "type": "openai",
+            "api_key": "***",
+            "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+            "model_name": "glm-4v-flash"
+        }
+    },
+    "delete_audio": true
+}

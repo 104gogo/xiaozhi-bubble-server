@@ -30,7 +30,7 @@ export default {
   computed: {
     ...mapState({
       version: state => '1.0.0',
-      name: state => '小智泡泡管理系统',
+      name: state => '小智泡泡系统',
       beianIcpNum: state => state.pubConfig.beianIcpNum,
       beianGaNum: state => state.pubConfig.beianGaNum,
       year: state => '2025'

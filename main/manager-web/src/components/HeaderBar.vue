@@ -3,7 +3,7 @@
     <div class="header-container">
       <!-- 左侧元素 -->
       <div class="header-left" @click="goHome">
-        <div class="system-title">小智泡泡管理系统</div>
+        <div class="system-title">小智泡泡系统</div>
       </div>
 
       <!-- 中间导航菜单 - 桌面端 -->

@@ -1,3 +1,40 @@
+# xiaozhi-bubble-server（小智泡泡系统）
+
+## 项目介绍
+
+[【开源】你的第二个小智服务端-小智泡泡系统](https://www.bilibili.com/video/BV17YsGz1EWB)
+
+xiaozhi-bubble-server（小智泡泡系统）是一个元项目，在[xiaozhi-esp32-server](https://github.com/xinnan-tech/xiaozhi-esp32-server)项目基础上进行了修改和扩展。感谢xiaozhi-esp32-server项目大佬们的奉献。
+
+### 项目特点
+
+- **元项目/基座项目**：本项目是一个可扩展的基础框架，你可以在此基础上添加自己的功能模块
+- **AI驱动开发**：通过AI技术和本项目的基础架构，能够快速开发出属于你自己的应用
+- **模块化设计**：项目采用模块化设计，便于功能扩展和维护
+- **配套硬件支持**：需要配合我fork的[xiaozhi-esp32](https://github.com/104gogo/xiaozhi-esp32)项目中的`feat/bubble-server`分支一起使用
+
+### 技术交流
+作者：[空白泡泡糖果](https://space.bilibili.com/3546810853362135)
+小智泡泡系统交流群：1067997159
+
+## 功能特性
+
+### 已实现的基础功能
+
+- **设备连接管理**：支持与小智设备进行稳定连接和通信
+- **设备状态监控**：在智控台中实时查看小智设备的在线状态和基础信息
+- **多设备管理**：支持同时管理多个小智设备，统一配置和监控
+- **远程设备控制**：
+  - 在线调节设备音量
+  - 在线调节设备屏幕亮度
+
+### 计划开发功能
+
+- **MQTT支持**：集成MQTT协议，增强设备间通信能力
+- **视频功能**：支持视频流传输和处理
+- **录音功能**：提供音频录制和存储功能
+- **对讲功能**：实现设备间双向语音通信
+
 # 使用指南
 
 ## 运行
@@ -12,7 +49,7 @@ CREATE DATABASE xiaozhi_bubble_server CHARACTER SET utf8mb4 COLLATE utf8mb4_unic
 如果还没有MySQL，你可以通过docker安装mysql
 
 ```
-docker run --name xiaozhi-bubble-server-db -e MYSQL_ROOT_PASSWORD=123456 -p 3306:3306 -e MYSQL_DATABASE=xiaozhi_bubble_server -e MYSQL_INITDB_ARGS="--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci" -e TZ=Asia/Shanghai -d mysql:latest
+docker run --name xiaozhi-bubble-server-db -e MYSQL_ROOT_PASSWORD=123456 -p 3307:3306 -e MYSQL_DATABASE=xiaozhi_bubble_server -e MYSQL_INITDB_ARGS="--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci" -e TZ=Asia/Shanghai -d mysql:latest
 ```
 
 ### 2.安装redis
@@ -20,7 +57,7 @@ docker run --name xiaozhi-bubble-server-db -e MYSQL_ROOT_PASSWORD=123456 -p 3306
 如果还没有Redis，你可以通过docker安装redis
 
 ```
-docker run --name xiaozhi-bubble-server-redis -d -p 6379:6379 redis
+docker run --name xiaozhi-bubble-server-redis -d -p 6380:6379 redis
 ```
 
 ## 3.运行manager-api程序
@@ -47,7 +84,7 @@ spring:
     data:
       redis:
         host: localhost
-        port: 6379
+        port: 6380
         password:
         database: 0
 ```
@@ -59,13 +96,6 @@ spring:
 ```
 cd main/manager-api
 mvn spring-boot:run
-```
-
-打开`Application.java`运行`Main`方法启动
-
-```
-路径地址：
-src/main/java/xiaozhi/AdminApplication.java
 ```
 
 当你看到输出日志时，说明你的`manager-api`启动成功了。
@@ -186,24 +216,6 @@ python app.py
 25-02-23 12:01:09[core.websocket_server] - INFO - 如想测试websocket请用谷歌浏览器打开test目录下的test_page.html
 25-02-23 12:01:09[core.websocket_server] - INFO - =======================================================
 ```
-
-由于你是全模块部署，因此你有两个重要的接口。
-
-OTA接口：
-```
-http://你电脑局域网的ip:8202/xiaozhi/ota/
-```
-
-Websocket接口：
-```
-ws://你电脑局域网的ip:8200/xiaozhi/v1/
-```
-
-请你务必把以上两个接口地址写入到智控台中：他们将会影响websocket地址发放和自动升级功能。
-
-1、使用超级管理员账号，登录智控台，在顶部菜单找到`参数管理`，找到参数编码是`server.websocket`，输入你的`Websocket接口`。
-
-2、使用超级管理员账号，登录智控台，在顶部菜单找到`参数管理`，找到数编码是`server.ota`，输入你的`OTA接口`。
 
 
 

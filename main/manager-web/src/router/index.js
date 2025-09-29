@@ -12,20 +12,6 @@ const routes = [
     }
   },
   {
-    path: '/role-config',
-    name: 'RoleConfig',
-    component: function () {
-      return import('../views/roleConfig.vue')
-    }
-  },
-   {
-    path: '/voice-print',
-    name: 'VoicePrint',
-    component: function () {
-      return import('../views/VoicePrint.vue')
-    }
-  },
-  {
     path: '/login',
     name: 'login',
     component: function () {
@@ -62,13 +48,6 @@ const routes = [
     }
   },
   {
-    path: '/model-config',
-    name: 'ModelConfig',
-    component: function () {
-      return import('../views/ModelConfig.vue')
-    }
-  },
-  {
     path: '/params-management',
     name: 'ParamsManagement',
     component: function () {
@@ -77,43 +56,6 @@ const routes = [
     meta: {
       requiresAuth: true,
       title: '参数管理'
-    }
-  },
-
-  {
-    path: '/server-side-management',
-    name: 'ServerSideManager',
-    component: function () {
-      return import('../views/ServerSideManager.vue')
-    },
-    meta: {
-      requiresAuth: true,
-      title: '服务端管理'
-    }
-  },
-  {
-    path: '/ota-management',
-    name: 'OtaManagement',
-    component: function () {
-      return import('../views/OtaManagement.vue')
-    },
-    meta: {
-      requiresAuth: true,
-      title: 'OTA管理'
-    }
-  },
-  {
-    path: '/dict-management',
-    name: 'DictManagement',
-    component: function () {
-      return import('../views/DictManagement.vue')
-    }
-  },
-  {
-    path: '/provider-management',
-    name: 'ProviderManagement',
-    component: function () {
-      return import('../views/ProviderManagement.vue')
     }
   },
 ]
@@ -137,7 +79,7 @@ VueRouter.prototype.push = function push(location) {
 }
 
 // 需要登录才能访问的路由
-const protectedRoutes = ['home', 'RoleConfig', 'LiveDeviceManagement', 'UserManagement', 'ModelConfig', 'LiveRoomManagement']
+const protectedRoutes = ['home', 'UserManagement']
 
 // 路由守卫
 router.beforeEach((to, from, next) => {

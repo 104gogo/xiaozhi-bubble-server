@@ -1,5 +1,5 @@
 <template>
-  <div class="live-device-management">
+  <div class="live-device-management welcome">
     <HeaderBar/>
     
     <!-- 添加内容容器 -->
@@ -169,7 +169,7 @@
                 <h3>设备状态</h3>
                 <div class="detail-grid">
                   <div class="detail-item detail-item-input" v-if="selectedDevice.audioSpeakerVolume !== null && selectedDevice.audioSpeakerVolume !== undefined">
-                    <label>音响音量:</label>
+                    <label>音量:</label>
                     <div class="input-container">
                       <el-input
                         v-model="selectedDevice.audioSpeakerVolume"
@@ -1007,6 +1007,10 @@ export default {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.welcome {
+  background: linear-gradient(to bottom right, #dce8ff, #e4eeff, #e6cbfd) center;
 }
 
 .content-container {

@@ -3,7 +3,7 @@
     <el-container style="height: 100%;">
       <el-header>
         <div style="display: flex;align-items: center;margin-top: 15px;margin-left: 10px;gap: 10px;">
-          <div style="font-size: 20px;font-weight: 600;color: #333;">小智泡泡管理系统</div>
+          <div style="font-size: 20px;font-weight: 600;color: #333;">小智泡泡系统</div>
         </div>
       </el-header>
       <el-main style="position: relative; display: flex; justify-content: center; align-items: center;">

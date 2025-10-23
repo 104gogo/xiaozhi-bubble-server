@@ -11,7 +11,7 @@ xiaozhi-bubble-server（小智泡泡系统）是一个元项目，在[xiaozhi-es
 - **元项目/基座项目**：本项目是一个可扩展的基础框架，你可以在此基础上添加自己的功能模块
 - **AI驱动开发**：通过AI技术和本项目的基础架构，能够快速开发出属于你自己的应用
 - **模块化设计**：项目采用模块化设计，便于功能扩展和维护
-- **配套硬件支持**：需要配合我fork的[xiaozhi-esp32](https://github.com/104gogo/xiaozhi-esp32)项目中的`feat/bubble-server`分支一起使用
+- **配套硬件支持**：需要配合我fork的[xiaozhi-esp32](https://github.com/104gogo/xiaozhi-esp32)项目中的`feat/bubble-server-open`分支一起使用
 
 ### 技术交流
 作者：[空白泡泡糖果](https://space.bilibili.com/3546810853362135)
